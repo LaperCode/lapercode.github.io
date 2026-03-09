@@ -1,6 +1,6 @@
 /* ================================================================
    style.css  –  Lapercode Portfolio
-   Dark-mode Minimalist Design | No external CSS frameworks
+   Light-mode Minimalist Design | No external CSS frameworks
 ================================================================ */
 
 /* ──────────────────────────────────────────────────────────────
@@ -8,18 +8,18 @@
 ────────────────────────────────────────────────────────────── */
 :root {
   /* Colours */
-  --clr-bg:          #0d1117;   /* page background            */
-  --clr-bg-2:        #161b22;   /* card / section background  */
-  --clr-bg-3:        #1f2937;   /* elevated surfaces          */
-  --clr-border:      #30363d;   /* subtle borders             */
+  --clr-bg:          #f0f4f8;   /* page background            */
+  --clr-bg-2:        #ffffff;   /* card / section background  */
+  --clr-bg-3:        #e8eef5;   /* elevated surfaces          */
+  --clr-border:      #d0d9e8;   /* subtle borders             */
 
-  --clr-accent:      #58a6ff;   /* primary accent (blue)      */
-  --clr-accent-glow: rgba(88, 166, 255, 0.18);
-  --clr-accent-2:    #7ee787;   /* secondary accent (green)   */
+  --clr-accent:      #2563eb;   /* primary accent (blue)      */
+  --clr-accent-glow: rgba(37, 99, 235, 0.14);
+  --clr-accent-2:    #16a34a;   /* secondary accent (green)   */
 
-  --clr-text-1:      #e6edf3;   /* headings / primary text    */
-  --clr-text-2:      #8b949e;   /* body / secondary text      */
-  --clr-text-3:      #c9d1d9;   /* mid-tone text              */
+  --clr-text-1:      #0f172a;   /* headings / primary text    */
+  --clr-text-2:      #475569;   /* body / secondary text      */
+  --clr-text-3:      #1e293b;   /* mid-tone text              */
 
   /* Typography */
   --ff-body:   'Inter',     sans-serif;
@@ -58,7 +58,7 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 24px rgba(15, 23, 42, 0.08);
   --shadow-glow: 0 0 20px var(--clr-accent-glow);
 
   /* Transitions */
@@ -104,7 +104,7 @@ a {
 }
 
 a:hover {
-  color: #79b8ff;
+  color: #1d4ed8;
 }
 
 ul {
@@ -182,8 +182,8 @@ button {
 
 .btn--primary:hover {
   background: #79b8ff;
-  border-color: #79b8ff;
-  color: var(--clr-bg);
+  border-color: #1d4ed8;
+  color: #ffffff;
   box-shadow: var(--shadow-glow);
   transform: translateY(-2px);
 }
@@ -224,7 +224,7 @@ button {
   right: 0;
   z-index: 1000;
   height: var(--navbar-h);
-  background: rgba(13, 17, 23, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--clr-border);
@@ -233,7 +233,7 @@ button {
 
 /* Add shadow when page is scrolled (JS adds .scrolled class) */
 .navbar.scrolled {
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.1);
 }
 
 .navbar__inner {
@@ -342,6 +342,7 @@ button {
   align-items: center;
   overflow: hidden;
   padding-top: var(--navbar-h);
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 50%, #f5f7fa 100%);
 }
 
 .hero__inner {
@@ -354,7 +355,7 @@ button {
 .hero__greeting {
   font-family: var(--ff-code);
   font-size: var(--fs-lg);
-  color: var(--clr-accent-2);
+  color: var(--clr-accent);
   margin-bottom: var(--space-3);
 }
 
@@ -410,29 +411,14 @@ button {
   gap: var(--space-4);
 }
 
-/* Decorative gradient blobs in background */
-.hero__blob {
+/* Particle canvas – covers entire hero */
+#particles-canvas {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-}
-
-.hero__blob--1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(88, 166, 255, 0.12), transparent 70%);
-  top: -100px;
-  right: -100px;
-}
-
-.hero__blob--2 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(126, 231, 135, 0.08), transparent 70%);
-  bottom: -80px;
-  left: -80px;
+  pointer-events: none;
 }
 
 
@@ -507,11 +493,11 @@ button {
 
 /* "Open to work" green badge */
 .status--open {
-  color: var(--clr-accent-2);
-  background: rgba(126, 231, 135, 0.1);
+  color: #15803d;
+  background: #dcfce7;
   padding: 2px 10px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(126, 231, 135, 0.3);
+  border: 1px solid #86efac;
   font-size: var(--fs-xs);
   font-weight: 600;
 }
@@ -668,8 +654,8 @@ button {
   font-family: var(--ff-code);
   font-size: var(--fs-xs);
   color: var(--clr-accent);
-  background: var(--clr-accent-glow);
-  border: 1px solid rgba(88, 166, 255, 0.25);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
   border-radius: var(--radius-full);
   padding: 2px 10px;
   white-space: nowrap;
@@ -854,4 +840,171 @@ button {
     align-items: center;
     text-align: center;
   }
+
+  /* Contact: stack on mobile */
+  .contact__inner {
+    grid-template-columns: 1fr;
+  }
 }
+
+
+/* ──────────────────────────────────────────────────────────────
+   13. CONTACT SECTION
+────────────────────────────────────────────────────────────── */
+.contact {
+  background-color: var(--clr-bg);
+}
+
+/* Two-column grid: info left, form right */
+.contact__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+/* Intro paragraph */
+.contact__intro {
+  color: var(--clr-text-2);
+  font-size: var(--fs-lg);
+  line-height: 1.8;
+  margin-bottom: var(--space-8);
+}
+
+.contact__intro strong {
+  color: var(--clr-accent);
+  font-weight: 600;
+}
+
+/* ── Contact info cards ── */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--clr-bg-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-4);
+  transition: border-color var(--transition), box-shadow var(--transition),
+              transform var(--transition);
+}
+
+.contact-card:hover {
+  border-color: var(--clr-accent);
+  box-shadow: var(--shadow-glow);
+  transform: translateX(4px);
+}
+
+/* Icon bubble */
+.contact-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  color: var(--clr-accent);
+}
+
+.contact-card__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-card__label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-family: var(--ff-code);
+  color: var(--clr-text-2);
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+
+.contact-card__value {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--clr-text-1);
+}
+
+a.contact-card__value:hover {
+  color: var(--clr-accent);
+}
+
+/* ── Contact form ── */
+.contact__form {
+  background: var(--clr-bg-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Form field group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-group label {
+  font-size: var(--fs-xs);
+  font-family: var(--ff-code);
+  color: var(--clr-text-2);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* Input & textarea shared styles */
+.form-group input,
+.form-group textarea {
+  background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--ff-body);
+  font-size: var(--fs-base);
+  color: var(--clr-text-1);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--clr-text-2);
+  opacity: 0.6;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px var(--clr-accent-glow);
+}
+
+/* Submit button – full width */
+.contact__submit {
+  width: 100%;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--fs-base);
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-md);
+}
+
+/* Toast feedback message */
+.form-toast {
+  text-align: center;
+  font-size: var(--fs-sm);
+  min-height: 1.4em;
+  transition: opacity var(--transition);
+}
+
+.form-toast.success { color: var(--clr-accent-2); }
+.form-toast.error   { color: #f85149; }
